@@ -1,0 +1,8 @@
+:HL["/akshada/shop/_next/static/chunks/2u8r9amqnpo_s.css","style"]
+:HL["/akshada/shop/_next/static/media/64bd0c12f2d04ccc-s.p.1k_usjk-2sb8e.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/akshada/shop/_next/static/media/6b20d49f161a4e7c-s.p.38w-4nzro09n-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/akshada/shop/_next/static/media/7a01dec39b324ce3-s.p.2_7gz-nbwppeo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"longing","s":[]},"h":65632,"c":"$Q3"}]]
+1:[["children",{"s":"product","h":131168,"c":"$Q2"}]]
+0:{"b":"xDQqBRfgPB6lLgAYcOeO0","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
