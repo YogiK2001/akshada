@@ -13,7 +13,7 @@ const remote = out("git remote get-url origin");
 const sha = out("git rev-parse --short HEAD");
 
 console.log("Building with base path /akshada ...");
-run("npm run build", { env: { ...process.env, PAGES_BASE_PATH: "/akshada" } });
+run("npm run build", { env: { ...process.env, PAGES_BASE_PATH: "/akshada", NEXT_PUBLIC_SITE_URL: "https://yogik2001.github.io" } });
 
 const dir = mkdtempSync(path.join(tmpdir(), "akshada-pages-"));
 try {

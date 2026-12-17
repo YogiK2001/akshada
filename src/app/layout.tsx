@@ -20,18 +20,20 @@ const sans = Libre_Franklin({
   variable: "--font-libre-franklin",
 });
 
-const title = "Akshada: devotional paintings from a studio in Pune";
+const title = "Akshada Arts | Framed devotional digital art and paintings";
 const description =
-  "Original acrylic paintings of Shiva, Devi, Hanuman and the lotus pond, and custom paintings made for a home or shrine. Enquire on WhatsApp.";
+  "A little touch of devotion for your space. Framed digital art and paintings from ₹499, with free shipping all over India.";
 
 /** Set NEXT_PUBLIC_SITE_URL (e.g. https://example.com) at build time once the domain is known. */
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
-  title: { default: title, template: `%s · ${site.fullName}` },
+  title: { default: title, template: `%s | ${site.name}` },
   description,
   openGraph: { title, description, type: "website" },
+  // a draft build (npm run deploy:draft) stays out of search results
+  ...(process.env.SITE_DRAFT ? { robots: { index: false } } : {}),
   icons: { icon: asset("/favicon.svg") },
 };
 

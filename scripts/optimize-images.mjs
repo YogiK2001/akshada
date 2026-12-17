@@ -65,7 +65,9 @@ for (const [slug, v] of entries) {
   const dominantHex = toHex(dominant);
 
   const outSizes = [];
-  for (const w of WIDTHS) {
+  // only the widths the source can fill; a smaller source gets its own width as the largest
+  const widths = [...new Set(WIDTHS.map((w) => Math.min(w, width)))];
+  for (const w of widths) {
     const out = path.join(OUT_DIR, `${slug}-${w}.webp`);
     const info = await oriented()
       .resize({ width: w, withoutEnlargement: true })
@@ -77,7 +79,7 @@ for (const [slug, v] of entries) {
   manifest[slug] = {
     width,
     height,
-    sizes: WIDTHS,
+    sizes: widths,
     dominant: dominantHex,
   };
 

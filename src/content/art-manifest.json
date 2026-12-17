@@ -1,7 +1,7 @@
 {
-  "adiyogi-dissolving": {
-    "width": 3990,
-    "height": 6568,
+  "devotion-framed": {
+    "width": 1844,
+    "height": 2133,
     "sizes": [
       640,
       1080,
@@ -9,59 +9,19 @@
     ],
     "dominant": "#080808"
   },
-  "shiva-and-the-devotee": {
-    "width": 1293,
-    "height": 1980,
+  "devotion-plain": {
+    "width": 1440,
+    "height": 1719,
     "sizes": [
       640,
       1080,
-      1800
+      1440
     ],
-    "dominant": "#181818"
+    "dominant": "#080808"
   },
-  "linga-bhairavi-on-the-lotus": {
-    "width": 1417,
-    "height": 1800,
-    "sizes": [
-      640,
-      1080,
-      1800
-    ],
-    "dominant": "#380808"
-  },
-  "bhairavi-by-lamplight": {
-    "width": 3480,
-    "height": 4800,
-    "sizes": [
-      640,
-      1080,
-      1800
-    ],
-    "dominant": "#280808"
-  },
-  "linga-on-the-lotus": {
-    "width": 842,
-    "height": 1051,
-    "sizes": [
-      640,
-      1080,
-      1800
-    ],
-    "dominant": "#a89898"
-  },
-  "from-form-to-the-formless": {
-    "width": 806,
-    "height": 1334,
-    "sizes": [
-      640,
-      1080,
-      1800
-    ],
-    "dominant": "#180808"
-  },
-  "naga": {
-    "width": 4223,
-    "height": 6611,
+  "gurus-feet-lotus-framed": {
+    "width": 1844,
+    "height": 2146,
     "sizes": [
       640,
       1080,
@@ -69,7 +29,67 @@
     ],
     "dominant": "#080808"
   },
-  "hanuman-in-dhyana": {
+  "gurus-feet-lotus-plain": {
+    "width": 1440,
+    "height": 1226,
+    "sizes": [
+      640,
+      1080,
+      1440
+    ],
+    "dominant": "#080808"
+  },
+  "gurus-feet-grace-framed": {
+    "width": 1122,
+    "height": 1402,
+    "sizes": [
+      640,
+      1080,
+      1122
+    ],
+    "dominant": "#080808"
+  },
+  "gurus-feet-grace-plain": {
+    "width": 1672,
+    "height": 941,
+    "sizes": [
+      640,
+      1080,
+      1672
+    ],
+    "dominant": "#080808"
+  },
+  "longing-framed": {
+    "width": 1844,
+    "height": 2137,
+    "sizes": [
+      640,
+      1080,
+      1800
+    ],
+    "dominant": "#080808"
+  },
+  "longing-plain": {
+    "width": 1146,
+    "height": 1372,
+    "sizes": [
+      640,
+      1080,
+      1146
+    ],
+    "dominant": "#080808"
+  },
+  "hanuman-framed": {
+    "width": 1844,
+    "height": 2142,
+    "sizes": [
+      640,
+      1080,
+      1800
+    ],
+    "dominant": "#382828"
+  },
+  "hanuman-plain": {
     "width": 4168,
     "height": 6085,
     "sizes": [
@@ -79,9 +99,9 @@
     ],
     "dominant": "#581808"
   },
-  "ganapati": {
-    "width": 2724,
-    "height": 4403,
+  "naga-framed": {
+    "width": 1844,
+    "height": 2139,
     "sizes": [
       640,
       1080,
@@ -89,14 +109,71 @@
     ],
     "dominant": "#080808"
   },
-  "night-at-the-lotus-pond": {
-    "width": 2717,
-    "height": 2313,
+  "naga-plain": {
+    "width": 4223,
+    "height": 6611,
     "sizes": [
       640,
       1080,
       1800
     ],
     "dominant": "#080808"
+  },
+  "devi-lotus-framed": {
+    "width": 1844,
+    "height": 2135,
+    "sizes": [
+      640,
+      1080,
+      1800
+    ],
+    "dominant": "#382828"
+  },
+  "devi-lotus-plain": {
+    "width": 826,
+    "height": 1008,
+    "sizes": [
+      640,
+      826
+    ],
+    "dominant": "#a89898"
+  },
+  "devi-radiance-framed": {
+    "width": 1844,
+    "height": 2142,
+    "sizes": [
+      640,
+      1080,
+      1800
+    ],
+    "dominant": "#382828"
+  },
+  "devi-radiance-plain": {
+    "width": 900,
+    "height": 1180,
+    "sizes": [
+      640,
+      900
+    ],
+    "dominant": "#581808"
+  },
+  "devi-fire-framed": {
+    "width": 1844,
+    "height": 2140,
+    "sizes": [
+      640,
+      1080,
+      1800
+    ],
+    "dominant": "#080808"
+  },
+  "devi-fire-plain": {
+    "width": 900,
+    "height": 1180,
+    "sizes": [
+      640,
+      900
+    ],
+    "dominant": "#280808"
   }
 }

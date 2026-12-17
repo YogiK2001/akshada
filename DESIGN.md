@@ -116,58 +116,11 @@ The site is a gallery that sells Akshada's paintings. It is not a pitch for a se
 3. **Art first on home.** Order: (1) hero: the painting large and whole, short h1, one line, buttons "View the paintings" and a quiet "About the artist"; (2) the gallery, large, directly after; (3) the statement band; (4) the six series; (5) about the artist, short, with a link; (6) one compact "A painting made for your home" section: two sentences and one button to `/custom-painting/` (the form lives on that page only, not on home); (7) journal list; (8) footer. The footer's closing line is about the paintings ("Live with a painting"), with "View the paintings" as its button and a quiet link "Request a custom painting".
 4. **The Isha-inspired ashram feel comes forward:** conch, feather and wave line-art in khaki, serif headings (khaki-brown is allowed for large display headings if contrast is 4.5:1 or more; otherwise ink), cream and sand grounds, the deep brown footer, devotional framing in the words (Adiyogi, Linga Bhairavi, a home shrine, a place to sit). It is "inspired by": no Isha Foundation name, logo, trademarks or wording that implies an affiliation.
 
-## Component API (foundation, for the page builders)
+## The shop (branch `shop`)
 
-Everything below is in place and builds. Reuse it; do not add a second button, container or image component. Copy rule: the word "commission" never appears in anything a visitor sees; say "custom painting". Internal links use `next/link` (or `ButtonLink`) with plain paths like `/works/`: Next adds the base path itself, so never wrap an internal href in `asset()`. `asset()` is only for files in `public/` (images, favicon).
+The site is a shop and nothing else: home (tagline, Digital Art, Paintings, frames and prices, how to order), one page per product, and the cart. No about, journal, series or custom painting pages; anything above that describes them belongs to the earlier site on `main`. The colours, type and spacing above still hold.
 
-### Tokens (Tailwind 4 `@theme` in `src/app/globals.css`)
-
-- Colours: `cream`, `sand`, `ink`, `muted`, `terracotta`, `terracotta-deep` (hover on primary, error text, current nav link), `khaki` (motifs, and headings and hairlines on ink), `khaki-deep` #7a6440 (large serif display headings on cream or sand, 5.2:1 on cream), `gold` (tiny accents), `line` (ink at 12%, hairlines on light). Use as `bg-*`, `text-*`, `border-*`, e.g. `border-line`, `border-khaki/25`.
-- Fonts: `font-serif` (Source Serif 4, 400 and italic), `font-sans` (Libre Franklin 400/500, the body default). Loaded with `next/font/google` in `layout.tsx`.
-- Type: `text-h1`, `text-h2`, `text-h3`, `text-lead`, `text-body`, `text-small` (each sets size, line height and tracking). h1, h2, h3 are serif 400 with `text-wrap: balance` by default.
-- Radius: `rounded-[var(--radius-mat)]` (6px: mats, inputs, image frames), `rounded-[var(--radius-btn)]` (8px: buttons).
-- Custom utilities: `container-x` (max 1280px, side padding 20/40/64px), `py-section` (padding block clamp(72px, 9vw, 136px)), `mat` and `mat mat-ink` (framed look with a hairline inset), `link-quiet` (text link, underline draws on hover), `link-nav`.
-- Base: Tailwind preflight is on; one focus ring (`:focus-visible`, 2px terracotta, 2px offset); `[id]` has `scroll-margin-top: 88px` for the sticky nav; reduced motion stops CSS transitions; two sections in a row on the same tone share one gap automatically (`data-tone` rule).
-
-### Recipes (reuse these so the pages read as one system)
-
-- Section head with a link: `<div className="mb-10 flex flex-wrap items-end justify-between gap-4"><h2 className="text-h2">...</h2><ButtonLink variant="quiet" ... /></div>`
-- Two columns from 1024px: `containerClassName="grid gap-12 lg:grid-cols-12 lg:gap-8"`, children `lg:col-span-6` and `lg:col-span-5 lg:col-start-8`.
-- Body copy column: `max-w-[65ch]`. Lead under a heading: `mt-5 max-w-[48ch] text-lead text-muted`.
-- Button row: `mt-8 flex flex-wrap items-center gap-3`.
-- List rows (journal, series): `<ul className="border-t border-line">`, `<li className="border-b border-line">`, link `group block py-6`; titles `group-hover:text-terracotta-deep`.
-- Small facts: `<dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-small">` with `dt` in `text-muted`.
-- Alternate grounds: `tone={i % 2 === 0 ? "sand" : "cream"}`. Ink band: `tone="ink"`, display heading `text-khaki`.
-- Never give a section a screen height (only the home hero may use `lg:min-h-[88svh]`).
-
-### Components (`src/components/`)
-
-- **`Container.tsx`** `Container({ as?, className?, children })`: the `container-x` wrapper.
-  `<Container className="grid gap-8">...</Container>`
-- **`Section.tsx`** `Section({ tone?: "cream" | "sand" | "ink" = "cream", id?, labelledBy?, className?, containerClassName?, contained? = true, children })`: ground, `py-section` and a Container; renders `<section data-tone>`.
-  `<Section tone="sand" id="devi" labelledBy="devi-h"><h2 id="devi-h" className="text-h2">Devi</h2>...</Section>`
-- **`Button.tsx`** `Button({ variant?: "primary" | "secondary" | "quiet", type? = "button", ...buttonProps })`, `ButtonLink({ href, variant?, className?, children, ...anchorProps })`, `buttonClass(variant, className)`. 48px high, press scale 0.98. `ButtonLink` uses next/link for `/paths`, a plain `<a>` for `#id` and `mailto:`, and opens `http(s)` links in a new tab with `noopener`. `secondary` and `quiet` take the current text colour, so they work on ink.
-  `<ButtonLink href="/works/">View the paintings</ButtonLink>`
-  `<ButtonLink href={whatsappUrl(message)}>Enquire to buy on WhatsApp</ButtonLink>`
-  `<ButtonLink href="/about/" variant="quiet">About the artist</ButtonLink>`
-- **`Painting.tsx`** `Painting({ slug, sizes, priority?, mat?: "sand" | "ink" | false, caption?, alt?, className?, maxHeight?, crop? })`: the whole painting at its manifest ratio, srcset 640/1080/1800, dominant colour behind it. `maxHeight="86vh"` narrows the figure so a tall painting stays whole within that height (add `className="mx-auto"` to centre it). `crop="1 / 1"` is for small thumbnails only (uses the artwork's `focus`). Hover zoom 1.03 works when an ancestor link has the class `group`. Give `sizes` the real rendered width.
-  `<Painting slug="adiyogi-dissolving" sizes="(min-width: 1024px) 440px, 90vw" priority mat="sand" maxHeight="72svh" caption="Adiyogi, Dissolving, 2025" />`
-- **`WorkTile.tsx`** `WorkTile({ slug, sizes?, priority?, headingLevel?: "h2" | "h3" | "p" = "h3", className? })`: linked painting, serif title (20px), "Series, year". Carries `data-reveal-item`.
-  `<WorkTile slug="naga" />`
-- **`Gallery.tsx`** `Gallery({ slugs? = all ten, headingLevel?, priorityCount? = 0, className? })`: balanced masonry, 2 columns below 1024px, 3 from 1024px. One `<ul>` laid out with CSS columns (no JS, no duplicate images), pre-ordered by a balanced 3-column distribution. Pure, so a client filter can pass any subset of slugs. Use `headingLevel="h2"` when it sits right under the h1.
-  `<Reveal stagger><Gallery slugs={artworksInSeries("devi").map((a) => a.slug)} /></Reveal>`
-- **`Reveal.tsx`** (client) `Reveal({ as? = "div", className?, id?, stagger? = false, children })`: fades up 20px once at 15% in view; `stagger` animates the `[data-reveal-item]` descendants 70ms apart. Only elements below the fold at load are hidden, by the script, never by CSS; off under reduced motion; transform and opacity are cleared after the tween.
-  `<Reveal as="article" className="lg:col-span-6">...</Reveal>`
-- **`src/lib/gsap.ts`** (client): `gsap`, `ScrollTrigger`, `useGSAP` with the plugins registered, and `MOTION_OK` (the no-preference media query). Build the hero entrance and the scrubbed statement band from these inside `gsap.matchMedia().add(MOTION_OK, ...)`, set start states from the script only, and clear props at the end.
-- **`motifs.tsx`** `Conch({ className?, color? })`, `Feather({ className?, color?, variant?: "a" | "b" })`, `WaveRule({ className?, color?, dots? })`: khaki line art, aria-hidden. Conch once (home hero or statement band; it is in the minimal home hero now), wave rule under titles, feather in the footer. One motif in view at a time.
-  `<WaveRule className="mt-6 block w-[150px]" />`
-- **`PageTitle.tsx`** `PageTitle({ title, lead?, children? })`: the top of an inner page on cream: h1 (`text-h1 text-khaki-deep`), wave rule, one line; `children` go under it (filter chips). Follow it with a cream `Section` and the gap is shared.
-  `<PageTitle title="Paintings" lead="Ten original paintings in acrylic, in six series.">{chips}</PageTitle>`
-- **`Logo.tsx`** `Logo({ className? })`: ring mark and "akshada" in serif, colour from the parent.
-- **`Nav.tsx`** (client, in the layout): sticky, cream at 92%, hairline once scrolled. Links from `nav` in `src/lib/site.ts` (Paintings, Series, Journal, About, Custom painting); primary button "View the paintings" (hidden below 640px, it is in the sheet). Below 1024px a "Menu" button opens a full-height sheet (`#site-menu`, role dialog): focus moves in and is trapped, Escape and Close return focus to the button, any link or route change closes it, `aria-expanded` follows it, page scroll is locked while open. Current page gets `aria-current="page"`.
-- **`Footer.tsx`** (in the layout, the same on every page): on ink. Feather, "Live with a painting" (khaki serif), one line, "View the paintings" and a quiet "Request a custom painting"; Studio (city, by appointment, Email the studio, Message on WhatsApp, socials only when set in `site.ts`); Pages (from `nav`); logo and copyright.
-- **`CustomPaintingForm.tsx`** (client) `CustomPaintingForm({ className? })`: name, phone or email, subject, size, message, "Send on WhatsApp". Name and message are required, with inline errors and focus on the first invalid field; it opens `whatsappUrl(...)` ("Namaste Akshada, I would like to request a custom painting." and the fields); the status line says WhatsApp opened, never "sent"; mailto fallback without JS. Lives on `/custom-painting/` only, on a sand panel: `<div className="rounded-[var(--radius-mat)] bg-sand p-6 sm:p-8">`.
-
-### State of the pages after the foundation run
-
-Each page file is a minimal, correct version to be replaced (right h1, real data, metadata from `src/lib/meta.ts`, `generateStaticParams` and `dynamicParams = false` kept): home (hero with conch, six-painting gallery), `/works/` (title and gallery of ten, no filter or "How to buy" yet), `/works/[slug]/` (painting on a mat, facts with "Original, one of a kind" and "Price on request", "Enquire to buy on WhatsApp"; no "How to buy", related tiles or previous / next yet), `/series/` (six alternating blocks with galleries), `/journal/` and the notes, `/about/` (text only), `/custom-painting/` (title, studio facts, form; no steps yet), not found.
+- Data: `src/content/shop.ts` (products, frames, sizes, prices) and `src/lib/site.ts` (name, tagline, WhatsApp number).
+- Cart: `src/lib/cart.ts`, kept in localStorage; it stores choices, never prices, and writes the WhatsApp message.
+- Components in `src/components/shop/`: `ProductPicture` (one of the two pictures, srcset from the manifest), `ProductTile`, `ProductGallery`, `BuyPanel`, `QtyStepper`, `CartView`.
+- Shared: `Container`, `Section`, `Button` / `ButtonLink`, `Reveal`, `Nav`, `Footer`, `Logo`. Internal links use plain paths, never `asset()`.

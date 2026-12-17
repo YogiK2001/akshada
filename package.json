@@ -9,6 +9,7 @@
     "start": "npx serve out -l 3000",
     "images": "node scripts/optimize-images.mjs",
     "deploy": "node scripts/deploy-pages.mjs",
+    "deploy:draft": "node scripts/deploy-draft.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
