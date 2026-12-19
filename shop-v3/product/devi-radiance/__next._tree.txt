@@ -1,0 +1,9 @@
+:HL["/akshada/shop-v3/_next/static/chunks/0uiu8zyz6h0b5.css","style"]
+:HL["/akshada/shop-v3/_next/static/media/1d2c71e40cff9a36-s.p.1g8u1hr2390jo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/akshada/shop-v3/_next/static/media/285138259ececd0c-s.p.18iy506ss373e.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/akshada/shop-v3/_next/static/media/4cf47620a3490e4f-s.p.2dqc93ya4aqyh.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/akshada/shop-v3/_next/static/media/d3fa7cf3aedcc1c0-s.p.2yibybzdd5zj9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"devi-radiance","s":[]},"h":65632,"c":"$Q3"}]]
+1:[["children",{"s":"product","h":131136,"c":"$Q2"}]]
+0:{"b":"hd5oFUfpqksU5PuGucOZH","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}

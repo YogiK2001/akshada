@@ -1,0 +1,27 @@
+2:"$Sreact.fragment"
+3:"/akshada/shop-v3/_next/static/chunks/1od8qd9coelkn.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:"/akshada/shop-v3/_next/static/chunks/3hkvas_0v7im9.js"
+b:I[60037,["$3","$a"],"CartView"]
+c:I[97367,["$3"],"OutletBoundary"]
+d:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$3"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$3"],"$12"]
+14:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","section",null,{"className":"wall-plaster","children":["$","div",null,{"className":"container-x pt-10 pb-20 lg:pt-14 lg:pb-28","children":[["$","h1",null,{"className":"mb-8 text-title text-kumkum lg:mb-10","children":"Your cart"}],["$","$Lb",null,{}]]}]}],[["$","script","script-0",{"src":"/akshada/shop-v3/_next/static/chunks/3hkvas_0v7im9.js","async":true}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$8"}}]]
+1:[["children",{"s":"cart","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#1b110b"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Your cart | Akshada Arts"}],["$","meta","1",{"name":"description","content":"Check your order and send it to Akshada Arts on WhatsApp. Free shipping all over India."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","meta","3",{"property":"og:title","content":"Your cart | Akshada Arts"}],["$","meta","4",{"property":"og:description","content":"Check your order and send it to Akshada Arts on WhatsApp. Free shipping all over India."}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"Your cart | Akshada Arts"}],["$","meta","8",{"name":"twitter:description","content":"Check your order and send it to Akshada Arts on WhatsApp. Free shipping all over India."}],["$","link","9",{"rel":"icon","href":"/akshada/shop-v3/favicon.svg"}],["$","$L14","10",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@15","v":null,"s":"$8"}},"a":"$@16","u":"$@17","b":"hd5oFUfpqksU5PuGucOZH"}
+e:null
+17:true
+8:300
+8:C
+16:0
+6:"$undefined"
+15:"$undefined"
+f:"$undefined"
