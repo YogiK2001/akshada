@@ -1,10 +1,10 @@
 {
   "devotion-framed": "shop/devotion-framed.png",
   "devotion-plain": "shop/devotion-plain.jpg",
-  "gurus-feet-lotus-framed": "shop/lotus-feet-framed.png",
-  "gurus-feet-lotus-plain": "shop/lotus-feet-plain.jpg",
-  "gurus-feet-grace-framed": "shop/grace-framed.png",
-  "gurus-feet-grace-plain": "shop/grace-plain.png",
+  "grace-lotus-framed": "shop/lotus-feet-framed.png",
+  "grace-lotus-plain": "shop/lotus-feet-plain.jpg",
+  "grace-light-framed": "shop/grace-framed.png",
+  "grace-light-plain": "shop/grace-plain.png",
   "longing-framed": "shop/longing-framed.png",
   "longing-plain": "shop/longing-plain.png",
   "hanuman-framed": "shop/hanuman-framed.png",
@@ -18,6 +18,6 @@
   },
   "devi-radiance-framed": "shop/devi-radiance-framed.png",
   "devi-radiance-plain": "shop/devi-radiance-plain.png",
-  "devi-fire-framed": "shop/devi-fire-framed.png",
-  "devi-fire-plain": "shop/devi-fire-plain.png"
+  "kalbhairava-framed": "shop/devi-fire-framed.png",
+  "kalbhairava-plain": "shop/devi-fire-plain.png"
 }

@@ -18,10 +18,10 @@ export type Product = {
 export const kindLabel: Record<Kind, string> = { "digital-art": "Digital Art", painting: "Painting" };
 
 export const products: Product[] = [
-  { slug: "gurus-feet-lotus", name: "Guru’s Feet 1", kind: "digital-art", shows: "a devotee bowing at the Guru’s feet among blue lotuses" },
+  { slug: "grace-lotus", name: "Grace 1", kind: "digital-art", shows: "a devotee bowing at the Guru’s feet among blue lotuses" },
   {
-    slug: "gurus-feet-grace",
-    name: "Guru’s Feet 2",
+    slug: "grace-light",
+    name: "Grace 2",
     kind: "digital-art",
     shows: "the Guru’s foot in golden light with white flowers, and the words: May I lose everything that I call mine, but never the grace of bowing at your feet",
   },
@@ -34,7 +34,7 @@ export const products: Product[] = [
   { slug: "devotion", name: "Devotion", kind: "digital-art", shows: "a devotee with folded hands before Shiva, with the crescent moon and golden lotuses" },
   { slug: "devi-lotus", name: "Devi 1", kind: "painting", shows: "Devi on a blue lotus under a full moon" },
   { slug: "devi-radiance", name: "Devi 2", kind: "painting", shows: "Devi in red, with golden light spreading into a blue sky" },
-  { slug: "devi-fire", name: "Devi 3", kind: "painting", shows: "Devi in black with garlands, red flames rising behind" },
+  { slug: "kalbhairava", name: "Kalbhairava", kind: "painting", shows: "Kalbhairava as a dark rounded form with a crescent and a red tilak, garlanded in white flowers, red flames rising behind" },
   { slug: "naga", name: "Naga", kind: "painting", shows: "a black cobra with its hood raised on a red ground" },
   { slug: "hanuman", name: "Hanuman", kind: "painting", shows: "Hanuman seated in meditation on an orange ground" },
 ];
