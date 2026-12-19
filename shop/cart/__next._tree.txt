@@ -4,4 +4,4 @@
 :HL["/akshada/shop/_next/static/media/7a01dec39b324ce3-s.p.2_7gz-nbwppeo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"cart","h":96,"c":"$Q2"}]]
-0:{"b":"xDQqBRfgPB6lLgAYcOeO0","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"i2-mr0TDrWJbdnE6g2XjP","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
