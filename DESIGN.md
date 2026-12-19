@@ -1,41 +1,38 @@
-# Akshada Arts: the picture wall (version 2)
+# Akshada Arts: design (version 3, the ashram)
 
-A small shop for framed devotional digital art and paintings. People come to choose a picture, a frame and a size, and to send the order on WhatsApp. The earlier look (cream ground, book serif, terracotta, rounded cards) is on branch `shop`.
+The page is a walk into an ashram at dusk and out into its daylight. It opens at a lamplit stone niche with the art standing in it, moves to plaster walls where the framed art stands on stone shelves, and ends at the foot of the shrine, under the lamps.
 
-## Idea
-
-The framed gods on the wall of an Indian home. The page is that wall: every picture hangs whole, large, in its black frame, and is itself the link to buy it. There is no separate hero and no product cards.
-
-## Colour
-
-| Token | Hex | Where |
-| --- | --- | --- |
-| `oxide` | #86281b | red-oxide floors and temple walls: header, the digital art wall, footer, main buttons, headings on light |
-| `lime` | #f3f5f0 | lime wash: the paintings wall, forms, cart. A cool white, never cream |
-| `lime-shade` | #e2e7de | the wall behind one painting, quiet hover |
-| `turmeric` | #f2b52b | the headline, prices, and whatever is chosen (a frame, a size, the cart count) |
-| `soot` | #2a1410 | text and rules |
-| `ash` | #6b4f47 | secondary text on lime only |
-
-The digital art is mostly black, so it hangs on oxide. The paintings are mostly red and orange, so they hang on lime.
-
-## Type
-
-- Rozha One (Indian Type Foundry): the name, headings, picture names, big prices. Never for running text.
-- Anek Latin (Ek Type, Mumbai): everything else, 16px or larger.
-- On wide screens the tagline is one line that runs the full measure, like the line painted over a door. On phones it takes three.
-
-## Parts
-
-- `Framed`: the plain art in a drawn black frame (`frame` in `globals.css`). Needs a parent with `hang`, which sizes the moulding. `frame-small` for thumbnails.
-- `WallPiece`: a `Framed` picture, its name and lowest price, all one link.
-- `ProductStage` and `BuyPanel`: the picture on its wall beside the choices. Classic Glass shows light on the glass, Premium (matte) does not. The three sizes are drawn to scale from `inches` in `src/content/shop.ts`.
-- `kaavi`: the red and white temple-wall stripe, edged in turmeric. Only under the first wall and over the footer.
+Version 2 (the red and turmeric picture wall, branch `shop-v2`) was rejected: it had no ashram feeling. Do not go back to flat red, bright yellow blocks or heavy display type.
 
 ## Rules
+- **The art leads.** Every picture is shown whole, in its black frame, and is itself the link.
+- **One axis.** Headings, shelves and the niche sit on the centre line, as you approach a sanctum. Reading and buying (prices, steps, the buying panel, the cart) are left-aligned.
+- **Light means something.** Dark stone and lamplight open and close the page; the shop in between is in daylight.
+- **One motif: the kolam,** a single line looped round dots (`src/lib/kolam.mjs` draws it). Under section headings, on the stone in the footer, in the icon. Nowhere else.
+- **One moment of motion:** the lamps are lit as the home page opens, then flicker faintly. Nothing fades in on scroll. Reduced motion: lamps simply lit.
+- No Isha names, logos or claims. The word "commission" is never used.
 
-- A picture is shown whole, never cropped or tinted. The artist's photos of the framed work (the same table each time) appear once on the home page, beside the prices, and once on each product page.
-- Square corners everywhere. The one exception is the WhatsApp message, which looks like WhatsApp.
-- No small label above a heading, no cards, no decorative icons, no gradients as decoration.
-- One moment of motion: when the page opens, a lamp is lit and the pictures come up out of the dark. Nothing fades in on scroll. Everything is still under `prefers-reduced-motion`.
-- Never use the word "commission" on the site. Never invent prices, reviews, delivery times or claims, and never imply a link to the Isha Foundation.
+## Colour
+| Token | Value | Use |
+|---|---|---|
+| stone | `#1b110b` | header, hero, footer |
+| earth | `#2c1b11` | prices |
+| plaster | `#f4ebd9` | day wall (with the plaster tile) |
+| sand | `#e9dcc0` | second day wall, notices |
+| paper | `#fdf8ed` | buying panel, cart total |
+| ink / bark | `#2e2018` / `#66503e` | text / secondary text |
+| kumkum | `#96290f` | headings, buttons, the chosen option |
+| brass | `#b1925c` | lines, kolam |
+| lamp | `#f6c478` | headings on dark only |
+
+## Type
+Tiro Devanagari Sanskrit (drawn for setting Sanskrit scripture) for names, headings and prices. Mukta (Ek Type, Mumbai) for everything else. Sentence case, no capitals for labels, nothing under 15px.
+
+## The rendered surfaces
+`art-scene/` holds the Blender scenes; `node art-scene/render.mjs [names]` renders them to `public/scene/` (needs Blender 5.2 and an NVIDIA card; add `--draft` for a quick look).
+- `shrine-wide`, `shrine-tall`: the niche, for wide screens and phones, each with an `unlit` twin for the opening (`wide-flames` and `tall-flames` copy the burning flames into it, so light spreads out from them).
+- `ledge`: the lamps and painted kolam in the footer. `shelf`, `frame`, `plaster`: the shop walls. The frame is cut into nine as a CSS border image, so it fits any picture.
+- To put another picture in the niche, change `art` in `render.mjs`, render the four shrine files, and change the link and alt text in `src/components/Shrine.tsx`.
+
+## Shelves
+`src/components/shop/Shelf.tsx`. Pictures stand on one line whatever their height; names start on one line under the shelf. Every frame on a shelf has the same thickness. Digital art: one to a shelf on phones, two from 640px. Paintings: Devi 1 alone then pairs, and all five on one shelf from 1024px, tallest in the middle.

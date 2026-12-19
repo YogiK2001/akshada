@@ -28,12 +28,12 @@ export function CartView() {
 
   return (
     <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
-      <ul className="border-t-2 border-soot">
+      <ul className="border-t border-brass">
         {lines.map((l) => {
           const p = getProduct(l.slug)!;
           const id = lineId(l);
           return (
-            <li key={id} className="grid grid-cols-[96px_1fr] gap-x-5 border-b border-soot/45 py-7 sm:grid-cols-[132px_1fr] sm:gap-x-8">
+            <li key={id} className="grid grid-cols-[96px_1fr] gap-x-5 border-b border-brass/60 py-7 sm:grid-cols-[132px_1fr] sm:gap-x-8">
               <Link href={`/product/${l.slug}/`} className="hang block self-start" tabIndex={-1} aria-hidden="true">
                 <Framed slug={l.slug} sizes="132px" decorative className="frame-small" />
               </Link>
@@ -46,7 +46,7 @@ export function CartView() {
                   </h2>
                   <p className="text-[21px] font-semibold tabular-nums">{rupees(linePrice(l))}</p>
                 </div>
-                <p className="mt-1 leading-snug text-ash">
+                <p className="mt-1 leading-snug text-bark">
                   {getFrame(l.frame)!.name}, {getSize(l.size)!.label}
                   <br />
                   {rupees(priceOf(l.frame, l.size))} each
@@ -68,10 +68,10 @@ export function CartView() {
         })}
       </ul>
 
-      <div className="bg-turmeric p-6 sm:p-8 lg:sticky lg:top-[104px]">
+      <div className="rounded-[4px] bg-paper p-6 shadow-[0_1px_2px_rgb(60_30_8/0.2),0_14px_34px_-16px_rgb(60_30_8/0.4)] sm:p-8 lg:sticky lg:top-[104px]">
         <dl>
           <div className="flex items-baseline justify-between gap-4">
-            <dt className="text-[21px] font-bold">Total</dt>
+            <dt className="text-[21px] font-semibold">Total</dt>
             <dd className="font-display text-[48px] leading-none" data-testid="total">
               {rupees(cartTotal(lines))}
             </dd>
@@ -87,7 +87,7 @@ export function CartView() {
         <p className="mt-4 text-small">WhatsApp opens with your order written out. Add your name and address, then press send.</p>
         <div role="status">
           {opened && (
-            <div className="mt-5 border-t-2 border-soot pt-4">
+            <div className="mt-5 border-t border-brass pt-4">
               <p>Sent the message? You can empty the cart now.</p>
               <Button variant="quiet" onClick={clearCart}>
                 Empty the cart

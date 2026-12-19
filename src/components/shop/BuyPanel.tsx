@@ -9,7 +9,14 @@ import { useFrameChoice } from "./ProductStage";
 import { QtyStepper } from "./QtyStepper";
 
 const option =
-  "relative cursor-pointer transition-colors has-[:checked]:bg-turmeric has-[:not(:checked)]:hover:bg-lime-shade has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-soot";
+  "group/opt relative cursor-pointer rounded-[4px] border border-brass/60 transition-colors has-[:checked]:border-kumkum has-[:checked]:bg-plaster has-[:checked]:shadow-[inset_0_0_0_1px_var(--color-kumkum)] has-[:not(:checked)]:hover:border-bark has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-ink";
+
+/** The radio mark beside a choice. */
+const Mark = () => (
+  <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full border-[1.5px] border-bark group-has-[:checked]/opt:border-kumkum">
+    <span className="size-2.5 scale-0 rounded-full bg-kumkum transition-transform duration-200 group-has-[:checked]/opt:scale-100" />
+  </span>
+);
 
 /** Frame, size, quantity, the price that follows them, and Add to cart. */
 export function BuyPanel({ slug }: { slug: string }) {
@@ -36,14 +43,15 @@ export function BuyPanel({ slug }: { slug: string }) {
       </p>
 
       <fieldset className="mt-6">
-        <legend className="mb-2 text-[21px] font-bold">Frame</legend>
-        <div className="border-y-2 border-soot">
+        <legend className="mb-2 text-[20px] font-semibold">Frame</legend>
+        <div className="grid gap-2.5">
           {frames.map((f) => (
-            <label key={f.id} className={`${option} flex items-center justify-between gap-4 px-4 py-3 not-first:border-t not-first:border-soot/45`}>
+            <label key={f.id} className={`${option} flex items-center gap-4 px-4 py-3`}>
               <input type="radio" name="frame" value={f.id} checked={frame === f.id} onChange={() => setFrame(f.id)} className="sr-only" />
-              <span>
+              <Mark />
+              <span className="grow">
                 <span className="block leading-tight font-semibold">{f.name}</span>
-                <span className="mt-0.5 block text-small">{f.detail}</span>
+                <span className="mt-0.5 block text-small text-bark">{f.detail}</span>
               </span>
               <span className="text-[20px] font-semibold tabular-nums">{rupees(priceOf(f.id, size))}</span>
             </label>
@@ -52,16 +60,16 @@ export function BuyPanel({ slug }: { slug: string }) {
       </fieldset>
 
       <fieldset className="mt-6">
-        <legend className="mb-2 text-[21px] font-bold">
-          Size <span className="text-small font-normal text-ash">(drawn to scale)</span>
+        <legend className="mb-2 text-[20px] font-semibold">
+          Size <span className="text-small font-normal text-bark">(drawn to scale)</span>
         </legend>
-        <div className="hang border-y-2 border-soot">
-          <div className="grid grid-cols-3">
+        <div className="hang">
+          <div className="grid grid-cols-3 gap-2.5">
             {sizes.map((s) => {
               // the long side of the paper, at the same scale for all three
-              const long = s.inches[1] * 1.45;
+              const long = s.inches[1] * 1.35;
               return (
-                <label key={s.id} className={`${option} flex flex-col items-center justify-end px-1 pt-4 pb-3 text-center not-first:border-l not-first:border-soot/45`}>
+                <label key={s.id} className={`${option} flex flex-col items-center justify-end px-1 pt-4 pb-3 text-center`}>
                   <input type="radio" name="size" value={s.id} checked={size === s.id} onChange={() => setSize(s.id)} className="sr-only" />
                   <Framed
                     slug={slug}
@@ -88,7 +96,7 @@ export function BuyPanel({ slug }: { slug: string }) {
 
       <div role="status">
         {added && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 bg-lime-shade px-4 py-3">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-[4px] bg-sand px-4 py-3">
             <p className="leading-snug">
               <span className="font-semibold">Added to your cart</span>
               <br />

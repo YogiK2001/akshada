@@ -30,5 +30,7 @@ npm run build      # static files in out/
 
 | Command | Result |
 | --- | --- |
-| `npm run deploy:draft` | publishes this version to https://yogik2001.github.io/akshada/shop-v2/ and leaves the live site and the first draft (`/akshada/shop/`) alone |
+| `npm run deploy:draft` | publishes this version to https://yogik2001.github.io/akshada/shop-v3/ and leaves the live site and the first draft (`/akshada/shop/`) alone |
 | `npm run deploy` | replaces the live site at https://yogik2001.github.io/akshada/ (and removes the draft) |
+
+The stone niche, lamps, shelf and frame are 3D renders made for this site with the real art placed in them. Their source is in `art-scene/`; see `DESIGN.md` for how to change them.

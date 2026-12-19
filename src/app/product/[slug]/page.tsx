@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
+import { Heading } from "@/components/Kolam";
 import { BuyPanel } from "@/components/shop/BuyPanel";
 import { ProductPicture } from "@/components/shop/ProductPicture";
 import { FrameChoiceProvider, ProductStage } from "@/components/shop/ProductStage";
-import { WallPiece } from "@/components/shop/WallPiece";
+import { Shelf, type ShelfItem } from "@/components/shop/Shelf";
 import { getProduct, kindLabel, lowestPrice, pictureOf, products, rupees } from "@/content/shop";
 import { pageMeta } from "@/lib/meta";
 
@@ -35,24 +35,34 @@ export default async function ProductPage({ params }: Props) {
   const more = products.filter((o) => o.kind === p.kind && o.slug !== p.slug);
   // two in a row on phones; with an odd number, the widest picture takes the last row to itself
   const alone = more.length % 2 ? more.reduce((a, b) => (ratioOf(b.slug) > ratioOf(a.slug) ? b : a)).slug : "";
+  // on the shelf every picture is the same height, so each is as wide as its ratio
+  const ordered = [...more.filter((o) => o.slug !== alone), ...more.filter((o) => o.slug === alone)];
+  const shelf = ordered.map((o, i): ShelfItem => ({
+    slug: o.slug,
+    fr: Number(ratioOf(o.slug).toFixed(3)),
+    col: more.indexOf(o) + 1,
+    row: o.slug === alone ? "alone" : i % 2 ? undefined : "first",
+    sizes: "(min-width: 1024px) 34vw, 45vw",
+  }));
+  const wall = digital ? "wall-plaster" : "wall-sand";
   const group = digital ? { href: "/#digital-art", name: "digital art" } : { href: "/#paintings", name: "paintings" };
 
   return (
     <>
       <FrameChoiceProvider>
-        <section aria-labelledby="name" className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(460px,41%)]">
-          {/* the wall the picture hangs on: the same ground as its wall on the home page */}
-          <div className={`flex items-center overflow-clip px-5 py-9 sm:px-10 lg:sticky lg:top-[72px] lg:h-[calc(100svh-72px)] lg:py-0 ${digital ? "bg-oxide" : "bg-lime-shade"}`}>
+        <section aria-labelledby="name" className={`${wall} lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(480px,42%)]`}>
+          {/* the same wall as its group on the home page */}
+          <div className="flex items-center overflow-clip pt-9 lg:sticky lg:top-[72px] lg:h-[calc(100svh-72px)] lg:pt-6">
             <ProductStage slug={p.slug} />
           </div>
-          <div className="px-5 pt-6 pb-14 sm:px-10 lg:max-w-[640px] lg:px-14 lg:pt-5 lg:pb-16">
-            <Link href={group.href} className="text-link gap-2 font-medium text-ash hover:text-soot">
-              <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+          <div className="bg-paper px-5 pt-6 pb-14 sm:px-10 lg:px-14 lg:pt-5 lg:pb-16">
+            <Link href={group.href} className="text-link gap-2 font-medium text-bark hover:text-ink">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" focusable="false">
                 <path d="M7 1 2 6l5 5M2 6h16" />
               </svg>
               All {group.name}
             </Link>
-            <h1 id="name" className="mt-1 text-[clamp(44px,4.6vw,66px)] leading-none text-oxide">
+            <h1 id="name" className="mt-1 text-[clamp(44px,4.6vw,66px)] leading-[1.05] text-kumkum">
               {p.name}
             </h1>
             <BuyPanel slug={p.slug} />
@@ -61,20 +71,10 @@ export default async function ProductPage({ params }: Props) {
         </section>
       </FrameChoiceProvider>
 
-      <section aria-labelledby="more-h" className={`${digital ? "bg-oxide text-lime" : "bg-turmeric"}`}>
-        <div className="container-x py-14 lg:py-20">
-          <h2 id="more-h" className="text-[clamp(34px,3.6vw,52px)] leading-none">
-            More {group.name}
-          </h2>
-          {/* from 1024px one row, every picture the same height: each column is as wide as its picture's ratio */}
-          <ul
-            className="mt-8 grid grid-cols-2 items-end gap-x-5 gap-y-9 sm:gap-x-10 lg:mt-10 lg:gap-x-14 lg:[grid-template-columns:var(--row)]"
-            style={{ "--row": more.map((o) => `${ratioOf(o.slug).toFixed(3)}fr`).join(" ") } as CSSProperties}
-          >
-            {more.map((o) => (
-              <WallPiece key={o.slug} slug={o.slug} sizes="(min-width: 1024px) 34vw, 45vw" className={o.slug === alone ? "max-lg:order-last max-lg:col-span-2" : ""} />
-            ))}
-          </ul>
+      <section aria-labelledby="more-h" className={`overflow-x-clip ${wall}`}>
+        <div className="container-x pt-14 pb-6 lg:pt-20 lg:pb-24">
+          <Heading id="more-h">{`More ${group.name}`}</Heading>
+          <Shelf from="lg" width={`${Math.round(more.reduce((w, o) => w + ratioOf(o.slug), 0) * 330 + (more.length - 1) * 70)}px`} gap="5%" className="mt-9 lg:mt-12" items={shelf} />
         </div>
       </section>
     </>

@@ -1,13 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Latin, Rozha_One } from "next/font/google";
+import type { CSSProperties } from "react";
+import { Mukta, Tiro_Devanagari_Sanskrit } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { asset, site } from "@/lib/site";
 
-/* both drawn in India: Rozha One (Indian Type Foundry) and Anek Latin (Ek Type, Mumbai) */
-const rozha = Rozha_One({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-rozha" });
-const anek = Anek_Latin({ subsets: ["latin"], display: "swap", variable: "--font-anek" });
+/* Tiro Devanagari Sanskrit was drawn for setting Sanskrit scripture; Mukta is by Ek Type, Mumbai */
+const tiro = Tiro_Devanagari_Sanskrit({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-tiro" });
+const mukta = Mukta({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-mukta" });
+
+/* the rendered surfaces, for globals.css: the base path is only known here */
+const surfaces = Object.fromEntries(["plaster", "shelf", "frame"].map((n) => [`--img-${n}`, `url(${asset(`/scene/${n}.webp`)})`])) as CSSProperties;
 
 const title = "Akshada Arts | Framed devotional digital art and paintings";
 const description =
@@ -29,12 +33,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#86281b",
+  themeColor: "#1b110b",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${rozha.variable} ${anek.variable}`}>
+    <html lang="en" className={`${tiro.variable} ${mukta.variable}`} style={surfaces}>
       <head>
         {/* the share image as a plain tag: page metadata replaces openGraph wholesale, this survives on every page */}
         <meta property="og:image" content={siteUrl ? `${siteUrl}${asset("/share.jpg")}` : asset("/share.jpg")} />
@@ -43,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-turmeric focus:px-5 focus:py-3 focus:font-semibold focus:text-soot"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-lamp focus:px-5 focus:py-3 focus:font-semibold focus:text-stone"
         >
           Skip to content
         </a>

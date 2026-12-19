@@ -4,11 +4,11 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
 export type ButtonVariant = "primary" | "outline" | "quiet";
 
 const base =
-  "inline-flex min-h-14 items-center justify-center px-7 text-[19px] font-semibold leading-none whitespace-nowrap select-none transition-[background-color,color,transform] duration-200 active:translate-y-px";
+  "inline-flex min-h-14 items-center justify-center px-7 text-[19px] rounded-[3px] font-semibold leading-none whitespace-nowrap select-none transition-[background-color,color,transform] duration-200 active:translate-y-px";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: `${base} bg-oxide text-lime hover:bg-oxide-deep`,
-  outline: `${base} border-2 border-current hover:bg-soot hover:text-lime hover:border-soot`,
+  primary: `${base} bg-kumkum text-paper hover:bg-kumkum-deep`,
+  outline: `${base} border border-current hover:bg-ink hover:text-plaster hover:border-ink`,
   quiet: "text-link font-semibold",
 };
 

@@ -5,9 +5,11 @@ export const metadata = pageMeta("Your cart | Akshada Arts", "Check your order a
 
 export default function CartPage() {
   return (
-    <section className="container-x pt-10 pb-20 lg:pt-14 lg:pb-28">
-      <h1 className="mb-8 text-title text-oxide lg:mb-10">Your cart</h1>
-      <CartView />
+    <section className="wall-plaster">
+      <div className="container-x pt-10 pb-20 lg:pt-14 lg:pb-28">
+        <h1 className="mb-8 text-title text-kumkum lg:mb-10">Your cart</h1>
+        <CartView />
+      </div>
     </section>
   );
 }
