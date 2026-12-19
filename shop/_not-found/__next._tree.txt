@@ -1,4 +1,4 @@
-:HL["/akshada/shop/_next/static/chunks/2u8r9amqnpo_s.css","style"]
+:HL["/akshada/shop/_next/static/chunks/0lrkhlqj8as-f.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"i2-mr0TDrWJbdnE6g2XjP","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"vLBuJCPZTuzBNQ6VmtNxS","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
