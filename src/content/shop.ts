@@ -39,10 +39,11 @@ export const products: Product[] = [
   { slug: "hanuman", name: "Hanuman", kind: "painting", shows: "Hanuman seated in meditation on an orange ground" },
 ];
 
+/** inches: short side, long side. Used to draw the sizes to scale. */
 export const sizes = [
-  { id: "6x8", label: "6 × 8 in" },
-  { id: "10x12", label: "10 × 12 in" },
-  { id: "a3", label: "A3" },
+  { id: "6x8", label: "6 × 8 in", inches: [6, 8] },
+  { id: "10x12", label: "10 × 12 in", inches: [10, 12] },
+  { id: "a3", label: "A3", inches: [11.7, 16.5] },
 ] as const;
 export type SizeId = (typeof sizes)[number]["id"];
 

@@ -1,19 +1,16 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { getFrame, getProduct, getSize, kindLabel, priceOf, rupees, type FrameId, type SizeId } from "@/content/shop";
-import { site } from "./site";
+import { getFrame, getProduct, getSize } from "@/content/shop";
+import type { CartLine } from "./order";
 
-/** The cart lives in this browser (localStorage). Prices are never stored: they are read from shop.ts each time. */
-export type CartLine = { slug: string; frame: FrameId; size: SizeId; qty: number };
+/* The cart lives in this browser (localStorage). Prices are never stored: they are read from shop.ts each time. */
 
 const KEY = "akshada-arts-cart";
 export const MAX_QTY = 20;
 const EMPTY: CartLine[] = [];
 
 export const lineId = (l: Pick<CartLine, "slug" | "frame" | "size">) => `${l.slug}|${l.frame}|${l.size}`;
-export const linePrice = (l: CartLine) => priceOf(l.frame, l.size) * l.qty;
-export const cartTotal = (lines: CartLine[]) => lines.reduce((sum, l) => sum + linePrice(l), 0);
 export const cartCount = (lines: CartLine[]) => lines.reduce((sum, l) => sum + l.qty, 0);
 
 const clampQty = (n: number) => Math.min(MAX_QTY, Math.max(1, Math.round(n)));
@@ -93,21 +90,3 @@ export function addToCart(line: CartLine) {
 export const setQty = (id: string, qty: number) => write(read().map((l) => (lineId(l) === id ? { ...l, qty: clampQty(qty) } : l)));
 export const removeLine = (id: string) => write(read().filter((l) => lineId(l) !== id));
 export const clearCart = () => write(EMPTY);
-
-/** The order as the artist reads it on WhatsApp. */
-export function orderMessage(cart: CartLine[]): string {
-  const items = cart.map((l, i) => {
-    const p = getProduct(l.slug)!;
-    return [
-      `${i + 1}. ${p.name} (${kindLabel[p.kind]})`,
-      `${getFrame(l.frame)!.name}, ${getSize(l.size)!.label}`,
-      `${l.qty} × ${rupees(priceOf(l.frame, l.size))} = ${rupees(linePrice(l))}`,
-    ].join("\n");
-  });
-  return [
-    `Namaste ${site.name}, I would like to order:`,
-    ...items,
-    `Total: ${rupees(cartTotal(cart))}\nShipping: Free all over India`,
-    "Name:\nDelivery address:\nPincode:",
-  ].join("\n\n");
-}

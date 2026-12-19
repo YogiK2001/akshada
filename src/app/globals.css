@@ -1,168 +1,143 @@
 @import "tailwindcss";
 
 /*
-  Akshada design tokens (DESIGN.md is the source of truth).
-  Colours:  bg-cream, bg-sand, bg-ink, text-ink, text-muted, text-terracotta, text-khaki, text-gold, border-line
-  Type:     font-serif (Source Serif 4), font-sans (Libre Franklin)
-            text-h1, text-h2, text-h3, text-lead, text-body, text-small (size + line height + tracking)
-  Recipes:  py-section (section padding block), container-x (max width + side padding), mat, link-quiet
+  Akshada Arts, version 2: the picture wall. DESIGN.md explains the choices.
+  Grounds: oxide (red-oxide floor and temple wall), lime (lime wash), turmeric. Text: soot, ash.
+  Type: font-display (Rozha One), font-sans (Anek Latin).
 */
 
 @theme inline {
-  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-libre-franklin), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-rozha), "Rozha One", Georgia, serif;
+  --font-sans: var(--font-anek), "Anek Latin", system-ui, sans-serif;
 }
 
 @theme {
-  --color-cream: #faf6ee;
-  --color-sand: #f1e8d8;
-  --color-ink: #2d2520;
-  --color-muted: #6b5d4a;
-  --color-terracotta: #c84a2e;
-  /* darker shade of the accent: hover on primary buttons, error text (5.9:1 on cream) */
-  --color-terracotta-deep: #a83b22;
-  /* hover on primary buttons */
-  --color-terracotta-dark: #8a2f1b;
-  --color-khaki: #c5b48f;
-  /* khaki-brown for large serif display headings on cream / sand (5.2:1 on cream) */
-  --color-khaki-deep: #7a6440;
-  --color-gold: #d49b3e;
-  /* hairline on light grounds: ink at 12% */
-  --color-line: rgb(45 37 32 / 0.12);
+  --color-oxide: #86281b;
+  --color-oxide-deep: #661b11;
+  --color-lime: #f3f5f0;
+  --color-lime-shade: #e2e7de;
+  --color-turmeric: #f2b52b;
+  --color-soot: #2a1410;
+  --color-ash: #6b4f47;
 
-  --text-h1: clamp(40px, 6vw, 84px);
-  --text-h1--line-height: 1.04;
-  --text-h1--letter-spacing: -0.02em;
-  --text-h2: clamp(30px, 3.6vw, 52px);
-  --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.02em;
-  --text-h3: clamp(22px, 1.9vw, 26px);
-  --text-h3--line-height: 1.25;
-  --text-h3--letter-spacing: -0.01em;
-  --text-lead: clamp(19px, 1.6vw, 22px);
-  --text-lead--line-height: 1.5;
-  --text-body: 17px;
-  --text-body--line-height: 1.65;
-  --text-small: 14px;
-  --text-small--line-height: 1.5;
+  /* phones: three lines. From 1024px: one line that runs the full measure, like the line painted over a door (needs a "hang" parent) */
+  --text-hero: clamp(44px, 12vw, 84px);
+  --text-hero--line-height: 1;
+  --text-lintel: 5.17cqi;
+  --text-lintel--line-height: 1.05;
+  --text-title: clamp(44px, 5.4vw, 80px);
+  --text-title--line-height: 1;
+  --text-name: 23px;
+  --text-name--line-height: 1.2;
+  --text-lead: clamp(19px, 1.5vw, 22px);
+  --text-lead--line-height: 1.4;
+  --text-body: 18px;
+  --text-body--line-height: 1.5;
+  --text-small: 16px;
+  --text-small--line-height: 1.4;
 
-  --radius-mat: 6px;
-  --radius-btn: 8px;
-
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* the container: max width 1280px, equal side padding 20 / 40 / 64px */
 @utility container-x {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1440px;
   margin-inline: auto;
   padding-inline: 20px;
   @media (width >= 40rem) { padding-inline: 40px; }
   @media (width >= 64rem) { padding-inline: 64px; }
 }
 
-/* the section rhythm, the same on light and dark grounds */
-@utility py-section {
-  padding-block: clamp(72px, 9vw, 136px);
+/* the red and white stripes painted on temple walls, edged in turmeric: once under the first wall, once over the footer */
+@utility kaavi {
+  --bar: 12px;
+  height: 40px;
+  border-block: 6px solid var(--color-turmeric);
+  background: repeating-linear-gradient(90deg, var(--color-oxide) 0 var(--bar), var(--color-lime) var(--bar) calc(var(--bar) * 2));
+  background-position-x: center;
+  @media (width >= 64rem) { --bar: 16px; height: 52px; }
 }
 
-/* a framed painting: a sand mat with a hairline inset */
-@utility mat {
+/*
+  A picture in its black frame. The four border colours give the moulding its mitred corners, lit from the top left.
+  The moulding follows the width of the nearest .hang, so a small picture never gets a heavy frame.
+*/
+@utility hang {
+  container-type: inline-size;
+}
+@utility frame {
   position: relative;
-  padding: 14px;
-  border-radius: var(--radius-mat);
-  background: var(--color-sand);
-  @media (width >= 40rem) { padding: 20px; }
+  display: block;
+  border: var(--moulding, clamp(8px, 3.6cqi, 20px)) solid;
+  border-color: #2b2725 #1e1a18 #141110 #24201e;
+  background: #0d0b0a;
+  box-shadow: var(--drop, 2px 4px 5px rgb(25 5 0 / 0.35), 12px 20px 30px -6px rgb(25 5 0 / 0.5));
+  & > img { display: block; width: 100%; height: auto; }
+  /* the lip of the moulding and the shade it drops on the picture */
   &::after {
     content: "";
     position: absolute;
-    inset: 7px;
-    border: 1px solid var(--color-line);
-    border-radius: 3px;
+    inset: 0;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 5px 7px 9px -4px rgb(0 0 0 / 0.6);
     pointer-events: none;
   }
 }
-@utility mat-ink {
-  background: var(--color-ink);
-  &::after { border-color: rgb(197 180 143 / 0.28); }
+/* the window light on the glass of the Classic frame; the matte Premium frame has none */
+@utility glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(108deg, transparent 60%, rgb(255 255 255 / 0.13) 60.6%, rgb(255 255 255 / 0.05) 73%, transparent 73.6%, transparent 76%, rgb(255 255 255 / 0.09) 76.6%, rgb(255 255 255 / 0.03) 86%, transparent 86.6%);
+  transition: opacity 500ms var(--ease-settle);
+  pointer-events: none;
 }
 
-/* text link whose underline draws on hover */
-@utility link-quiet {
-  position: relative;
+@utility text-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-weight: 500;
-  text-decoration: none;
-  &::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 10px;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0.35);
-    transform-origin: left;
-    transition: transform 300ms var(--ease-out-soft);
-  }
-  &:hover::after, &:focus-visible::after { transform: scaleX(1); }
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 160ms;
+  &:hover, &:focus-visible, &[aria-current="page"] { text-decoration-color: currentColor; }
 }
-/* nav links: no underline at rest; drawn on hover and for the current page */
-@utility link-nav {
-  &.link-quiet::after { transform: scaleX(0); }
-  &.link-quiet:hover::after, &.link-quiet:focus-visible::after, &.link-quiet[aria-current="page"]::after { transform: scaleX(1); }
+
+/* thumbnails: a thin moulding and a shadow to match */
+@utility frame-small {
+  --moulding: 4px;
+  --drop: 1px 2px 3px rgb(25 5 0 / 0.35), 3px 5px 8px -2px rgb(25 5 0 / 0.4);
 }
 
 @layer base {
-  html {
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-  }
+  html { text-size-adjust: 100%; scrollbar-color: var(--color-oxide) var(--color-lime); }
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
   }
   body {
-    background: var(--color-cream);
-    color: var(--color-ink);
+    background: var(--color-lime);
+    color: var(--color-soot);
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  h1, h2, h3 {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-  p, li, figcaption { text-wrap: pretty; }
-  ::selection { background: var(--color-terracotta); color: var(--color-cream); }
-
-  /* one focus ring on everything interactive */
-  :focus-visible {
-    outline: 2px solid var(--color-terracotta);
-    outline-offset: 2px;
-  }
-
-  /* anchored sections land below the sticky nav */
-  [id] { scroll-margin-top: 88px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  ::selection { background: var(--color-turmeric); color: var(--color-soot); }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  [id] { scroll-margin-top: 104px; }
 }
 
-/* consecutive sections on the same ground share one gap (unlayered, so it wins over the py-section utility) */
-section[data-tone="cream"] + section[data-tone="cream"],
-section[data-tone="sand"] + section[data-tone="sand"],
-section[data-tone="ink"] + section[data-tone="ink"] {
-  padding-top: 0;
+/* the one moment: a lamp is lit and the pictures come up out of the dark, left to right */
+@media (prefers-reduced-motion: no-preference) {
+  .lamp .frame { animation: lamp 1400ms var(--ease-settle) backwards; animation-delay: var(--lit, 0ms); }
+}
+@keyframes lamp {
+  from { filter: brightness(0.3) saturate(0.6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }

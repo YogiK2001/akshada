@@ -1,24 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Libre_Franklin, Source_Serif_4 } from "next/font/google";
+import { Anek_Latin, Rozha_One } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { asset, site } from "@/lib/site";
 
-const serif = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-source-serif",
-});
-
-const sans = Libre_Franklin({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--font-libre-franklin",
-});
+/* both drawn in India: Rozha One (Indian Type Foundry) and Anek Latin (Ek Type, Mumbai) */
+const rozha = Rozha_One({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-rozha" });
+const anek = Anek_Latin({ subsets: ["latin"], display: "swap", variable: "--font-anek" });
 
 const title = "Akshada Arts | Framed devotional digital art and paintings";
 const description =
@@ -40,21 +29,21 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#faf6ee",
+  themeColor: "#86281b",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${rozha.variable} ${anek.variable}`}>
       <head>
         {/* the share image as a plain tag: page metadata replaces openGraph wholesale, this survives on every page */}
         <meta property="og:image" content={siteUrl ? `${siteUrl}${asset("/share.jpg")}` : asset("/share.jpg")} />
         <meta name="twitter:card" content="summary_large_image" />
       </head>
-      <body className="min-h-screen bg-cream font-sans text-ink">
+      <body className="min-h-screen">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[var(--radius-btn)] focus:bg-ink focus:px-4 focus:py-3 focus:text-cream"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-turmeric focus:px-5 focus:py-3 focus:font-semibold focus:text-soot"
         >
           Skip to content
         </a>

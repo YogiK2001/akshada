@@ -1,43 +1,44 @@
 import Link from "next/link";
-import { Logo } from "./Logo";
-import { shipping } from "@/content/shop";
 import { nav, site, whatsappUrl } from "@/lib/site";
 
-const linkCls = "link-quiet link-nav text-cream/85 hover:text-cream";
+const phone = site.whatsapp.replace(/^(\d{2})(\d{5})(\d{5})$/, "+$1 $2 $3");
 
-/** On ink: the name, the sections, WhatsApp (once the number is set) and the copyright line. */
 export function Footer() {
   return (
-    <footer className="bg-ink text-cream">
-      <div className="container-x py-12 sm:py-16">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <Link href="/" className="inline-flex min-h-11 items-center text-cream" aria-label={`${site.name}, home`}>
-            <Logo />
-          </Link>
+    <footer>
+      <div className="kaavi" aria-hidden="true" />
+      <div className="bg-oxide text-lime">
+        <div className="container-x grid gap-x-16 gap-y-10 pt-14 pb-10 lg:grid-cols-[1fr_auto] lg:items-end lg:pt-20">
+          <div>
+            <p className="font-display text-title text-turmeric">{site.name}</p>
+            {site.whatsapp && (
+              <p className="mt-4 text-lead">
+                Ask us anything on WhatsApp:{" "}
+                <a
+                  className="font-semibold whitespace-nowrap underline decoration-turmeric decoration-2 underline-offset-[6px] hover:text-turmeric"
+                  href={whatsappUrl(`Namaste ${site.name}, `)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {phone}
+                </a>
+              </p>
+            )}
+          </div>
           <nav aria-label="Footer">
-            <ul className="grid grid-cols-2 gap-x-8 sm:flex sm:flex-wrap">
+            <ul className="grid grid-cols-2 gap-x-10 lg:text-right">
               {nav.map((l) => (
                 <li key={l.href}>
-                  <Link className={linkCls} href={l.href}>
+                  <Link className="text-link font-medium" href={l.href}>
                     {l.label}
                   </Link>
                 </li>
               ))}
-              {site.whatsapp && (
-                <li>
-                  <a className={linkCls} href={whatsappUrl(`Namaste ${site.name}, `)} target="_blank" rel="noopener noreferrer">
-                    WhatsApp
-                  </a>
-                </li>
-              )}
             </ul>
           </nav>
-        </div>
-        <div className="mt-8 flex flex-col gap-2 border-t border-khaki/25 pt-6 text-small text-cream/75 sm:flex-row sm:justify-between">
-          <p>
+          <p className="text-small text-lime/80">
             &copy; {site.year} {site.name}
           </p>
-          <p>{shipping}</p>
         </div>
       </div>
     </footer>

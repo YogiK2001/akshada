@@ -30,5 +30,5 @@ npm run build      # static files in out/
 
 | Command | Result |
 | --- | --- |
-| `npm run deploy:draft` | publishes to https://yogik2001.github.io/akshada/shop/ and leaves the live site alone |
+| `npm run deploy:draft` | publishes this version to https://yogik2001.github.io/akshada/shop-v2/ and leaves the live site and the first draft (`/akshada/shop/`) alone |
 | `npm run deploy` | replaces the live site at https://yogik2001.github.io/akshada/ (and removes the draft) |
