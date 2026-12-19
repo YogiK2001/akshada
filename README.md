@@ -17,7 +17,7 @@ npm run build      # static files in out/
 | Product names, frames, sizes, prices | `src/content/shop.ts` |
 | WhatsApp number, tagline | `src/lib/site.ts` |
 
-**WhatsApp number:** set `whatsapp` in `src/lib/site.ts`, digits only with the country code (for India `91` and the 10-digit number). While it is empty, WhatsApp opens with the order written out and the customer has to choose who to send it to.
+**WhatsApp number:** set `whatsapp` in `src/lib/site.ts`, digits only with the country code (for India `91` and the 10-digit number).
 
 ### Add a product
 

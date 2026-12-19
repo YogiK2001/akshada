@@ -2,12 +2,8 @@
 export const site = {
   name: "Akshada Arts",
   tagline: "A Little Touch of Devotion for Your Space.",
-  /**
-   * TODO: the WhatsApp number that receives the orders. International format, digits only, no + or spaces,
-   * for example "919876543210". While it is empty, WhatsApp opens with the order written out and the
-   * customer has to pick the contact.
-   */
-  whatsapp: "",
+  /** The WhatsApp number that receives the orders: international format, digits only, no + or spaces. */
+  whatsapp: "919373555624",
   year: 2026,
 } as const;
 
